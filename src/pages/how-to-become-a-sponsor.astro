@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { site } from '../data/site';
-import qr from '../assets/qr-donate-school.png';
+import qr from '../assets/qr-donate-robotics.png';
 ---
 
 <Base title="How to Become a Sponsor" description="Sponsor Helias Catholic Robotics: benefits, what the team needs, and how to give.">
@@ -73,17 +73,10 @@ import qr from '../assets/qr-donate-school.png';
         </li>
         <li class="card">
           <h3>Give online</h3>
-          <p>Click the link or scan the QR code to give through the Helias Catholic donation page.</p>
+          <p>Click the button or scan the QR code to give through Helias Catholic's secure donation page for the robotics program.</p>
           <div class="give">
-            <Image src={qr} alt="QR code for the Helias Catholic donation page" width={160} class="qr" />
-            <a class="btn btn--gold" href={site.donate.schoolUrl} rel="noopener">Give online</a>
-          </div>
-          <div class="callout">
-            <p>
-              <strong>Very important:</strong> on the donation page, type <strong>"Robotics"</strong> in the{' '}
-              <em>Additional Information</em> field so the money goes to the robotics account. Otherwise it
-              goes to the school.
-            </p>
+            <Image src={qr} alt="QR code for the robotics donation page" width={160} class="qr" />
+            <a class="btn btn--gold" href={site.donate.roboticsUrl} rel="noopener">Give online</a>
           </div>
         </li>
       </ol>

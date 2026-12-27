@@ -29,10 +29,11 @@ export const site = {
     { label: 'X (Twitter)', url: 'https://twitter.com/HeliasRobotics' },
   ],
 
-  // Donations go through the Helias Catholic online giving page.
+  // Robotics-only donation page on Helias Catholic's online giving site.
+  // Gifts here go straight to the robotics account. The QR code image
+  // (src/assets/qr-donate-robotics.png) points to this same page.
   donate: {
-    roboticsUrl: 'https://secure.affinipay.com/pages/helias-catholic-school/roboticsprogram?qr_used=true',
-    schoolUrl: 'https://secure.affinipay.com/pages/helias-catholic-school/donation',
+    roboticsUrl: 'https://secure.affinipay.com/pages/helias-catholic-school/roboticsprogram',
   },
 };
 
