@@ -1,0 +1,137 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+import celebratePhoto from '../assets/photos/team-celebrating.jpg';
+import pitsPhoto from '../assets/photos/team-in-pits.jpg';
+
+const reasons = [
+  {
+    title: 'STEM careers are growing',
+    text: 'Science, technology, engineering and math (STEM) jobs were projected to grow 8.8% between 2017 and 2029. Why not work in a field that is the backbone of the economy, and do cool work while you\'re at it?',
+    source: { label: 'iD Tech', url: 'https://www.idtech.com/blog/stem-education-statistics' },
+  },
+  {
+    title: 'Gracious Professionalism',
+    text: 'Competition can be fierce, but everyone treats each other with respect. Everyone in FIRST® is expected to practice Gracious Professionalism.',
+  },
+  {
+    title: 'Killer problem-solving skills',
+    text: 'After building a robot, the rest of life is cake. Sort of.',
+  },
+  {
+    title: 'There is a place for everyone',
+    text: 'There is more to robotics than building and programming. Improve the team notebook, help fundraise, do community outreach, design new team logos or work on a team cheer. No geeky skills required.',
+  },
+];
+---
+
+<Base title="Join the Team" description="Why join Helias Catholic Robotics, and how to get started.">
+  <PageHero
+    eyebrow="Students"
+    title="Join the team"
+    lead="We're delighted you're interested. FIRST® robotics is a program where there is a place for everyone."
+  />
+
+  <section class="section section--white">
+    <div class="wrap grid-2">
+      <div>
+        <p class="eyebrow">Why join?</p>
+        <h2>Four good reasons</h2>
+        <ol class="reasons">
+          {
+            reasons.map((r) => (
+              <li>
+                <h3>{r.title}</h3>
+                <p>
+                  {r.text}
+                  {r.source && (
+                    <>
+                      {' '}
+                      <span class="source">
+                        (Source: <a href={r.source.url} rel="noopener">{r.source.label}</a>)
+                      </span>
+                    </>
+                  )}
+                </p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div class="photos">
+        <Image src={celebratePhoto} alt="Team members celebrating" widths={[500, 900]} width={900} sizes="(min-width: 56rem) 34rem, 100vw" class="photo" />
+        <Image src={pitsPhoto} alt="Team members talking in the pit area at a competition" widths={[500, 900]} width={900} sizes="(min-width: 56rem) 34rem, 100vw" class="photo" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--navy">
+    <div class="wrap next">
+      <div>
+        <h2>Ready to get started?</h2>
+        <p>
+          Email the team at <a href={`mailto:${site.email.team}`}>{site.email.team}</a> or talk to the
+          coach, and start with the video lessons in the meantime.
+        </p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--gold" href={`mailto:${site.email.team}?subject=Joining%20the%20robotics%20team`}>Email the team</a>
+        <a class="btn btn--outline" href="/learn-robotics">Watch the lessons</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .reasons {
+    list-style: none;
+    counter-reset: reason;
+    margin: 1.5rem 0 0;
+    padding: 0;
+  }
+  .reasons li {
+    counter-increment: reason;
+    position: relative;
+    padding: 0 0 1.25rem 3.75rem;
+  }
+  .reasons li::before {
+    content: counter(reason, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: -0.1rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--gold-500);
+  }
+  .reasons h3 {
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    margin-bottom: 0.25em;
+  }
+  .source {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .photos {
+    display: grid;
+    gap: 1.25rem;
+    align-self: start;
+  }
+  .photos :global(img) {
+    aspect-ratio: 3 / 2;
+  }
+  .next {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .next p {
+    margin: 0;
+  }
+</style>

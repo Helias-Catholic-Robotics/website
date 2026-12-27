@@ -1,0 +1,186 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import teamPhoto from '../assets/photos/team-in-stands.jpg';
+import buildPhoto from '../assets/photos/building-robot.jpg';
+import compPhoto from '../assets/photos/students-at-competition.jpg';
+import codePhoto from '../assets/photos/programming-whiteboard.jpg';
+
+const pillars = [
+  {
+    title: 'Engineering',
+    text: 'Team members gain hands-on engineering skills by designing and building robots out of metal.',
+    photo: buildPhoto,
+    alt: 'A student assembling the robot',
+  },
+  {
+    title: 'Teamwork',
+    text: 'Turning many different ideas into one good robot takes teamwork and collaboration.',
+    photo: compPhoto,
+    alt: 'Students working together at a competition',
+  },
+  {
+    title: 'Programming',
+    text: "Programmers make the robot's computer control its motors and sensors to solve the challenge.",
+    photo: codePhoto,
+    alt: 'Students programming at a laptop',
+  },
+];
+---
+
+<Base title="About" description="Who we are: Helias Catholic Robotics, the FIRST Tech Challenge team at Helias Catholic High School.">
+  <PageHero
+    eyebrow="About the team"
+    title="About us"
+    lead="Helias Catholic Robotics helps students gain engineering, programming, communication and teamwork skills, and grow into godly leaders of tomorrow."
+  />
+
+  <section class="section section--white">
+    <div class="wrap">
+      <ul class="pillars">
+        {
+          pillars.map((p) => (
+            <li class="pillar">
+              <Image src={p.photo} alt={p.alt} widths={[400, 700]} width={700} sizes="(min-width: 56rem) 22rem, 100vw" class="photo pillar-img" />
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Quick facts</p>
+      <h2>The short version</h2>
+      <dl class="facts">
+        <div class="card">
+          <dt>We are</dt>
+          <dd>
+            An after-school activity. One of our coaches also teaches an Intro to Engineering course
+            at Helias Catholic.
+          </dd>
+        </div>
+        <div class="card">
+          <dt>We compete</dt>
+          <dd>
+            In the <a href="https://www.firstinspires.org/robotics/ftc" rel="noopener">FIRST<sup>®</sup> Tech Challenge (FTC)</a>,
+            with metal robots small enough to fit in an 18-inch cube that lift and move objects to score
+            points.
+          </dd>
+        </div>
+        <div class="card">
+          <dt>To join you must</dt>
+          <dd>
+            Enjoy being around robots and like having fun! There's no requirement like "you have to be
+            really smart."
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap grid-2">
+      <div>
+        <p class="eyebrow">Our story</p>
+        <h2>About ten years of robots</h2>
+        <p>
+          About ten years ago, we began giving Helias Catholic students the unique opportunity to hone
+          their engineering, math, problem-solving and teamwork skills before heading to college or the
+          workforce.
+        </p>
+        <p>
+          In 1989, inventor <a href="https://en.wikipedia.org/wiki/Dean_Kamen" rel="noopener">Dean Kamen</a>{' '}
+          and MIT professor emeritus <a href="https://en.wikipedia.org/wiki/Woodie_Flowers" rel="noopener">Woodie Flowers</a>{' '}
+          founded <a href="https://www.firstinspires.org/" rel="noopener">FIRST<sup>®</sup></a> (For Inspiration and
+          Recognition of Science and Technology), an organization that runs several after-school robotics
+          programs. Kamen was disappointed by how few kids were going into science and technology, so he
+          designed FIRST<sup>®</sup>'s programs to be fun, exciting and stimulating, like sports, but with
+          robots.
+        </p>
+        <p>
+          FIRST<sup>®</sup> has several levels of competition. We compete in the middle level, the{' '}
+          <a href="https://www.firstinspires.org/robotics/ftc" rel="noopener">FIRST<sup>®</sup> Tech Challenge</a>,
+          with metal robots (rather than LEGO<sup>®</sup>) that are only 18 × 18 × 18 inches (rather than
+          3 × 3 × 3 feet).
+        </p>
+        <p>COVID slowed us down in 2020–2021, but we're back to full steam. We can't wait to see what's next for the team!</p>
+      </div>
+      <Image src={teamPhoto} alt="Team members in the stands at a competition" widths={[600, 1000]} width={1000} sizes="(min-width: 56rem) 34rem, 100vw" class="photo" />
+    </div>
+  </section>
+
+  <section class="section section--navy">
+    <div class="wrap moment">
+      <div>
+        <p class="eyebrow">Just for fun</p>
+        <h2>A typical robotics moment</h2>
+        <p>(This is supposed to be funny.)</p>
+      </div>
+      <video class="photo" controls preload="metadata" playsinline>
+        <source src="/video/typical-robotics-moment.mp4" type="video/mp4" />
+        <a href="/video/typical-robotics-moment.mp4">Download the video</a>
+      </video>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pillars {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+  .pillar-img {
+    aspect-ratio: 1;
+    margin-bottom: 1.25rem;
+  }
+  .pillar h3 {
+    font-size: 1.9rem;
+    text-transform: uppercase;
+    margin-bottom: 0.3em;
+  }
+
+  .facts {
+    margin: 2rem 0 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+  .facts .card {
+    border-top: 4px solid var(--gold-500);
+  }
+  .facts dt {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    color: var(--navy-900);
+    margin-bottom: 0.4rem;
+  }
+  .facts dd {
+    margin: 0;
+  }
+
+  .moment {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 56rem) {
+    .moment {
+      grid-template-columns: 1fr 1.6fr;
+    }
+  }
+  .moment video {
+    background: #000;
+  }
+</style>

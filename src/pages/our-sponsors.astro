@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SponsorGrid from '../components/SponsorGrid.astro';
+import pitPhoto from '../assets/photos/pit-area.jpg';
+---
+
+<Base title="Our Sponsors" description="The businesses and organizations that make Helias Catholic Robotics possible.">
+  <PageHero eyebrow="Sponsors" title="Our sponsors" lead="Thank you to the businesses and organizations that make our team possible." />
+
+  <section class="section">
+    <div class="wrap">
+      <SponsorGrid />
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap grid-2">
+      <Image src={pitPhoto} alt="The team working on the robot in the pit area at a competition" widths={[600, 1000]} width={1000} sizes="(min-width: 56rem) 34rem, 100vw" class="photo" />
+      <div>
+        <p class="eyebrow">Get involved</p>
+        <h2>Support the team</h2>
+        <p>
+          Sponsors help pay for registration, competition costs and new parts. Sponsors appear on our
+          home page and this page, and get a thank-you on social media.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--navy" href="/how-to-become-a-sponsor">How to become a sponsor</a>
+          <a class="btn btn--gold" href="/donate">Donate</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

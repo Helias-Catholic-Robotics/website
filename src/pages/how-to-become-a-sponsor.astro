@@ -1,0 +1,150 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+import qr from '../assets/qr-donate-school.png';
+---
+
+<Base title="How to Become a Sponsor" description="Sponsor Helias Catholic Robotics: benefits, what the team needs, and how to give.">
+  <PageHero
+    eyebrow="Sponsors"
+    title="Become a sponsor"
+    lead="Help Helias Catholic Robotics students learn engineering, programming and leadership through the FIRST® Tech Challenge."
+  />
+
+  <section class="section section--white">
+    <div class="wrap faq">
+      <div class="q">
+        <h2>What do sponsors receive?</h2>
+        <ul>
+          <li>Your logo on the home page and the <a href="/our-sponsors">Our Sponsors</a> page of this website</li>
+          <li>A thank-you in a social media post about our sponsors</li>
+          <li>Other benefits, depending on what you'd like. Just tell us!</li>
+        </ul>
+      </div>
+
+      <div class="q">
+        <h2>What does the team need?</h2>
+        <p>Running a FIRST<sup>®</sup> Tech Challenge team can be expensive. Our costs include:</p>
+        <ul>
+          <li>Team registration in the FIRST<sup>®</sup> Tech Challenge</li>
+          <li>Competition expenses</li>
+          <li>New parts and upgrades to keep the robot up to date</li>
+        </ul>
+        <p>
+          You can also help as a <strong>volunteer or mentor</strong>. Adult mentors give team members
+          guidance and advice throughout the season. It's a great way to pour back into the lives of
+          students. Sometimes we also need mechanical parts that companies are willing to donate.
+        </p>
+        <p>
+          If you'd like to volunteer or donate, please <a href="/contact">reach out</a>.
+        </p>
+      </div>
+
+      <div class="q">
+        <h2>Which competition do you compete in?</h2>
+        <p>
+          We compete in the <a href="https://www.firstinspires.org/robotics/ftc" rel="noopener">FIRST<sup>®</sup> Tech Challenge</a>.
+          FIRST<sup>®</sup> (For Inspiration and Recognition of Science and Technology) runs several levels
+          of robotics competitions worldwide. In the FIRST<sup>®</sup> Tech Challenge, the middle level, teams
+          build small metal robots for a game that changes every year. Teams don't try to destroy each
+          other's robots. They score points by completing tasks.
+        </p>
+        <p>
+          The FIRST<sup>®</sup> motto is <strong>Gracious Professionalism</strong>: compete hard on the field
+          while showing good sportsmanship and respect for other teams. The real goal of FIRST<sup>®</sup>
+          isn't winning. It's helping students grow, which aligns nicely with the mission of Helias
+          Catholic High School.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">How to sponsor</p>
+      <h2>Two steps</h2>
+      <ol class="steps">
+        <li class="card">
+          <h3>Fill out the sponsorship form</h3>
+          <p>Download the form, fill it out and return it to the team.</p>
+          <a class="btn btn--navy" href="/files/sponsorship-form.pdf">Download the form (PDF)</a>
+        </li>
+        <li class="card">
+          <h3>Give online</h3>
+          <p>Click the link or scan the QR code to give through the Helias Catholic donation page.</p>
+          <div class="give">
+            <Image src={qr} alt="QR code for the Helias Catholic donation page" width={160} class="qr" />
+            <a class="btn btn--gold" href={site.donate.schoolUrl} rel="noopener">Give online</a>
+          </div>
+          <div class="callout">
+            <p>
+              <strong>Very important:</strong> on the donation page, type <strong>"Robotics"</strong> in the{' '}
+              <em>Additional Information</em> field so the money goes to the robotics account. Otherwise it
+              goes to the school.
+            </p>
+          </div>
+        </li>
+      </ol>
+      <p class="after">
+        If you'd like to be a public team sponsor, <a href="/contact">contact us</a> so we know who you are.
+        Thank you for considering Helias Catholic Robotics!
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .faq {
+    display: grid;
+    gap: 2.5rem;
+    max-width: 50rem;
+  }
+  .faq h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+  }
+  .faq ul {
+    margin: 0 0 1em;
+    padding-left: 1.25rem;
+  }
+  .faq li {
+    margin-bottom: 0.35rem;
+  }
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    align-items: start;
+  }
+  .steps li {
+    counter-increment: step;
+    border-top: 4px solid var(--gold-500);
+  }
+  .steps h3::before {
+    content: counter(step) '. ';
+    color: var(--gold-600);
+  }
+  .steps h3 {
+    text-transform: uppercase;
+  }
+  .give {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .qr {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--white);
+  }
+  .after {
+    margin-top: 2rem;
+  }
+</style>

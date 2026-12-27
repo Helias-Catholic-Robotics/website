@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+import teamPhoto from '../assets/photos/team-in-stands-2.jpg';
+---
+
+<Base title="Contact" description={`Contact Helias Catholic Robotics at ${site.email.team}.`}>
+  <PageHero eyebrow="Get in touch" title="Contact" lead="Questions? We'd love to hear from you." />
+
+  <section class="section section--white">
+    <div class="wrap grid-2">
+      <div class="contact">
+        <div>
+          <h2>Email</h2>
+          <dl>
+            <dt>Team</dt>
+            <dd><a href={`mailto:${site.email.team}`}>{site.email.team}</a></dd>
+            <dt>Head coach</dt>
+            <dd><a href={`mailto:${site.email.coach}`}>{site.email.coach}</a></dd>
+          </dl>
+        </div>
+        <div>
+          <h2>Address</h2>
+          <address>
+            {site.address.name}<br />
+            {site.address.street}<br />
+            {site.address.cityStateZip}
+          </address>
+        </div>
+        <div>
+          <h2>School website</h2>
+          <p><a href={site.schoolWebsite}>heliascatholic.com</a></p>
+        </div>
+        <div>
+          <h2>Follow us</h2>
+          <ul class="social">
+            {site.social.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}
+          </ul>
+        </div>
+      </div>
+      <Image src={teamPhoto} alt="Team members at a competition" widths={[600, 1000]} width={1000} sizes="(min-width: 56rem) 34rem, 100vw" class="photo" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact {
+    display: grid;
+    gap: 2rem;
+  }
+  .contact h2 {
+    font-size: 1.6rem;
+    margin-bottom: 0.4em;
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.35rem 1.25rem;
+  }
+  dt {
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  address {
+    font-style: normal;
+  }
+  .social {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+</style>

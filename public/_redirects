@@ -1,0 +1,6 @@
+# Old Wix addresses that no longer exist on the new site.
+/team-resources   /                 301
+/blog             /                 301
+/blog/*           /                 301
+/post/*           /                 301
+/home             /                 301

@@ -1,0 +1,373 @@
+---
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/barlow-condensed/800.css';
+import '@fontsource-variable/source-sans-3';
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-robo-crusaders-6889.png';
+import { site, nav } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | FTC Team ${site.teamNumber}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0a2547" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og-image.jpg', site.url).href} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label={`${site.name} home`}>
+          <Image src={logo} alt="" width={52} height={52} densities={[1, 2]} class="brand-logo" loading="eager" />
+          <span class="brand-text">
+            <span class="brand-name">{site.name}</span>
+            <span class="brand-sub">{site.teamName} · FTC #{site.teamNumber}</span>
+          </span>
+        </a>
+
+        <nav class="nav-wide" aria-label="Main">
+          <ul>
+            {
+              nav.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <details class="menu">
+          <summary>
+            <span class="menu-bars" aria-hidden="true"></span>
+            <span>Menu</span>
+          </summary>
+          <nav aria-label="Main (mobile)">
+            <ul>
+              {
+                nav.map((item) => (
+                  <li>
+                    <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <p class="footer-name">{site.name}</p>
+          <p>
+            {site.teamName} · FIRST<sup>®</sup> Tech Challenge Team {site.teamNumber}<br />
+            {site.school}<br />
+            {site.address.street}, {site.address.cityStateZip}
+          </p>
+        </div>
+        <div>
+          <p class="footer-head">Contact</p>
+          <p>
+            <a href={`mailto:${site.email.team}`}>{site.email.team}</a><br />
+            <a href={site.schoolWebsite}>heliascatholic.com</a>
+          </p>
+        </div>
+        <div>
+          <p class="footer-head">Follow us</p>
+          <ul class="footer-social">
+            {
+              site.social.map((s) => (
+                <li>
+                  <a href={s.url} rel="noopener">
+                    {s.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+      <div class="wrap footer-base">
+        <p>© {year} {site.name}. FIRST<sup>®</sup> and FIRST<sup>®</sup> Tech Challenge are trademarks of FIRST.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    z-index: 100;
+    background: var(--gold-500);
+    color: var(--navy-950);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .skip:focus {
+    top: 1rem;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--navy-950);
+    border-bottom: 3px solid var(--gold-500);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.5rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--white);
+  }
+  .brand:hover {
+    color: var(--white);
+  }
+
+  .brand-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .brand-sub {
+    font-size: 0.85rem;
+    color: var(--gold-400);
+    letter-spacing: 0.04em;
+  }
+
+  /* Menu: a disclosure on small screens, a plain row on large screens */
+  .menu summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.5rem 0.25rem;
+  }
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .menu-bars,
+  .menu-bars::before,
+  .menu-bars::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--gold-500);
+    position: relative;
+  }
+  .menu-bars::before,
+  .menu-bars::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+  .menu-bars::before {
+    top: -7px;
+  }
+  .menu-bars::after {
+    top: 7px;
+  }
+
+  .menu nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--navy-950);
+    border-bottom: 3px solid var(--gold-500);
+    padding: 0.5rem 1.25rem 1.25rem;
+  }
+
+  .menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .menu a {
+    display: block;
+    padding: 0.7rem 0.25rem;
+    color: var(--white);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .menu a:hover,
+  .menu a[aria-current='page'] {
+    color: var(--gold-400);
+  }
+
+  .nav-wide {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .menu {
+      display: none;
+    }
+    .nav-wide {
+      display: block;
+    }
+    .nav-wide ul {
+      display: flex;
+      gap: 0.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-wide a {
+      display: block;
+      color: var(--white);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.4rem 0.7rem;
+      border-radius: 6px;
+    }
+    .nav-wide a:hover,
+    .nav-wide a[aria-current='page'] {
+      color: var(--gold-400);
+    }
+    .nav-wide a[aria-current='page'] {
+      background: rgb(212 175 74 / 0.14);
+    }
+  }
+
+  .site-footer {
+    background: var(--navy-950);
+    color: #b9c6d6;
+    padding-top: 3.5rem;
+    font-size: 0.98rem;
+  }
+
+  .site-footer a {
+    color: var(--white);
+  }
+
+  .site-footer a:hover {
+    color: var(--gold-400);
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    padding-bottom: 2.5rem;
+  }
+
+  .footer-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-head {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-400);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-social {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-base {
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    padding-block: 1.25rem;
+    font-size: 0.85rem;
+  }
+
+  .footer-base p {
+    margin: 0;
+    max-width: none;
+  }
+</style>

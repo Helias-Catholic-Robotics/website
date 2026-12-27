@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { lessons } from '../data/lessons';
+
+const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+---
+
+<Base title="Learn Robotics" description="Free video lessons from Helias Catholic Robotics on programming, robot design and FIRST Tech Challenge competitions.">
+  <PageHero
+    eyebrow="Video lessons"
+    title="Learn robotics"
+    lead="Videos to make you a robotics ninja! Tip: you may want to watch at 2× speed."
+  />
+
+  <section class="section">
+    <div class="wrap learn">
+      <nav class="toc" aria-label="Lessons">
+        <p class="toc-head">Lessons</p>
+        <ol>
+          {lessons.map((l) => <li><a href={`#${slug(l.title)}`}>{l.title}</a></li>)}
+        </ol>
+      </nav>
+
+      <ol class="lessons">
+        {
+          lessons.map((l, i) => (
+            <li class="lesson card" id={slug(l.title)}>
+              <p class="lesson-num">Lesson {i + 1}</p>
+              <h2>{l.title}</h2>
+              <div class="video">
+                <iframe
+                  src={`https://drive.google.com/file/d/${l.driveId}/preview`}
+                  title={`Video: ${l.title}`}
+                  loading="lazy"
+                  allow="autoplay; fullscreen"
+                  allowfullscreen
+                />
+              </div>
+              {l.links && l.links.length > 0 && (
+                <div class="notes">
+                  <p class="notes-head">Notes and resources</p>
+                  <ul>
+                    {l.links.map((link) => (
+                      <li>
+                        <a href={link.url} rel="noopener">
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .learn {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 64rem) {
+    .learn {
+      grid-template-columns: 16rem 1fr;
+      align-items: start;
+    }
+    .toc {
+      position: sticky;
+      top: 6rem;
+    }
+  }
+
+  .toc-head,
+  .notes-head,
+  .lesson-num {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-600);
+    margin-bottom: 0.5rem;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 1.4rem;
+    font-size: 0.98rem;
+  }
+  .toc li {
+    padding: 0.2rem 0;
+  }
+  .toc a {
+    text-decoration: none;
+  }
+  .toc a:hover {
+    text-decoration: underline;
+  }
+
+  .lessons {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.75rem;
+  }
+  .lesson {
+    scroll-margin-top: 6rem;
+  }
+  .lesson h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+  }
+  .video {
+    aspect-ratio: 16 / 9;
+    background: var(--navy-950);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .notes {
+    margin-top: 1.25rem;
+  }
+  .notes ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .notes a {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .notes a:hover {
+    border-color: var(--gold-500);
+  }
+</style>

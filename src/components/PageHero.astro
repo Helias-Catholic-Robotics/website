@@ -1,0 +1,45 @@
+---
+// Navy banner at the top of inner pages.
+interface Props {
+  title: string;
+  eyebrow?: string;
+  lead?: string;
+}
+const { title, eyebrow, lead } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="wrap">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lead && <p class="hero-lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    background-color: var(--navy-900);
+    /* faint blueprint grid */
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--navy-100);
+    padding-block: clamp(3rem, 7vw, 5rem);
+    overflow: hidden;
+  }
+  .page-hero h1 {
+    color: var(--white);
+    margin-bottom: 0.25em;
+  }
+  .page-hero .eyebrow {
+    color: var(--gold-400);
+  }
+  .hero-lead {
+    font-size: 1.3rem;
+    max-width: 54ch;
+    margin: 0;
+  }
+</style>

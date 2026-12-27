@@ -1,0 +1,257 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import SponsorGrid from '../components/SponsorGrid.astro';
+import { site, season } from '../data/site';
+import heroPhoto from '../assets/photos/team-first-in-missouri.jpg';
+import robotPhoto from '../assets/photos/robot-6889.jpg';
+import leadersPhoto from '../assets/photos/students-scouting.jpg';
+import summaryPreview from '../assets/game-summary-preview.png';
+---
+
+<Base>
+  <section class="hero">
+    <Image src={heroPhoto} alt="" class="hero-bg" widths={[800, 1200, 1759]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="wrap hero-inner">
+      <p class="eyebrow">FIRST<sup>®</sup> Tech Challenge · Team {site.teamNumber}</p>
+      <h1>Helias Catholic <span>Robotics</span></h1>
+      <p class="hero-lead">
+        The {site.teamName} of {site.school} in {site.city}. Students design, build and program
+        competition robots, and grow into leaders along the way.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn--gold" href="/learn-robotics">Start learning robotics</a>
+        <a class="btn btn--outline" href="/join-the-team">Join the team</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap season">
+      <div>
+        <p class="eyebrow">{season.name} season</p>
+        <h2>{season.league}</h2>
+        <p class="lead">
+          This season's FIRST<sup>®</sup> Tech Challenge game is <strong>{season.game}</strong>. Follow
+          the league standings and the latest rule changes here.
+        </p>
+        <ul class="season-links">
+          {
+            season.links.map((l) => (
+              <li>
+                <a href={l.url} rel="noopener">
+                  {l.label}
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <a class="summary-card" href={season.gameSummaryPdf}>
+        <Image src={summaryPreview} alt={`First page of the ${season.game} game summary`} width={360} class="summary-img" />
+        <span class="summary-label">
+          <strong>{season.game} game summary</strong>
+          <span>Download PDF</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap features">
+      <article class="feature">
+        <Image src={robotPhoto} alt="The team's robot, number 6889, on the competition field" widths={[480, 800]} width={800} sizes="(min-width: 48rem) 34rem, 100vw" class="photo feature-img" />
+        <h3>Education and fun</h3>
+        <p>
+          Our students build metal robots that compete in the FIRST<sup>®</sup> Tech Challenge,
+          learning engineering, programming and problem solving by doing.
+        </p>
+      </article>
+      <article class="feature">
+        <Image src={leadersPhoto} alt="Students working together at a competition" widths={[480, 800]} width={800} sizes="(min-width: 48rem) 34rem, 100vw" class="photo feature-img" />
+        <h3>Leaders of tomorrow</h3>
+        <p>
+          Students don't just become builders and programmers. They become better communicators,
+          teammates and leaders.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <p class="eyebrow">Thank you</p>
+      <h2>Our team is made possible by</h2>
+      <SponsorGrid />
+      <p class="sponsor-cta">
+        Interested in supporting the team?
+        <a href="/how-to-become-a-sponsor">Become a sponsor</a> or <a href="/donate">make a donation</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--navy cta">
+    <div class="wrap cta-inner">
+      <div>
+        <h2>Want to learn robotics?</h2>
+        <p>Watch the team's video lessons on programming, robot design and competition day.</p>
+      </div>
+      <a class="btn btn--gold" href="/learn-robotics">Let's go</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: min(82vh, 44rem);
+    display: flex;
+    align-items: flex-end;
+    color: var(--white);
+    background: var(--navy-950);
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    z-index: -2;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(0deg, rgb(6 26 51 / 0.95) 0%, rgb(6 26 51 / 0.7) 45%, rgb(6 26 51 / 0.25) 100%),
+      linear-gradient(90deg, rgb(6 26 51 / 0.6) 0%, transparent 70%);
+  }
+  .hero-inner {
+    padding-block: 6rem 4rem;
+  }
+  .hero .eyebrow {
+    color: var(--gold-400);
+  }
+  .hero h1 {
+    color: var(--white);
+    font-size: clamp(3rem, 8.5vw, 6.5rem);
+    line-height: 0.92;
+    margin-bottom: 0.3em;
+  }
+  .hero h1 span {
+    color: var(--gold-500);
+    display: block;
+  }
+  .hero-lead {
+    font-size: clamp(1.15rem, 2vw, 1.35rem);
+    max-width: 46ch;
+    color: #dbe4ef;
+    margin-bottom: 2rem;
+  }
+
+  .season {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: 1fr;
+    align-items: center;
+  }
+  @media (min-width: 56rem) {
+    .season {
+      grid-template-columns: 1.4fr 1fr;
+    }
+  }
+  .season-links {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .season-links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 0.25rem;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--navy-900);
+  }
+  .season-links a:hover {
+    color: var(--gold-600);
+    padding-left: 0.6rem;
+    transition: padding 0.15s;
+  }
+  .summary-card {
+    justify-self: center;
+    display: block;
+    max-width: 22rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1rem;
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    transform: rotate(1.5deg);
+    transition: transform 0.2s;
+  }
+  .summary-card:hover {
+    transform: rotate(0deg) translateY(-3px);
+  }
+  .summary-img {
+    border: 1px solid var(--line);
+    background: var(--white);
+  }
+  .summary-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-top: 0.85rem;
+  }
+  .summary-label span {
+    color: var(--gold-600);
+    font-weight: 600;
+  }
+
+  .features {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+  .feature-img {
+    aspect-ratio: 4 / 3;
+    margin-bottom: 1.5rem;
+  }
+  .feature h3 {
+    font-size: 2rem;
+    text-transform: uppercase;
+  }
+
+  .sponsor-cta {
+    margin-top: 2rem;
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .cta h2 {
+    margin-bottom: 0.25em;
+  }
+  .cta p {
+    margin: 0;
+  }
+</style>
