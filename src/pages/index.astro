@@ -294,9 +294,8 @@ const fmtDate = (d: string) =>
     flex-direction: column;
     gap: 0.2rem;
     padding: 1rem 1.1rem;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--gold-500);
+    background: var(--gold-100);
+    border: 1px solid var(--gold-400);
     border-radius: 8px;
   }
   .events time {
@@ -315,7 +314,8 @@ const fmtDate = (d: string) =>
     color: var(--ink-soft);
   }
   .events li.past {
-    border-top-color: var(--line);
+    background: var(--paper);
+    border-color: var(--line);
     opacity: 0.6;
   }
   .events li.past time {
