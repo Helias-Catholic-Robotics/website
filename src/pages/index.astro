@@ -185,10 +185,14 @@ import summaryPreview from '../assets/game-summary-preview.png';
     letter-spacing: 0.03em;
     color: var(--navy-900);
   }
+  .season-links a span {
+    transition: transform 0.15s;
+  }
   .season-links a:hover {
     color: var(--gold-600);
-    padding-left: 0.6rem;
-    transition: padding 0.15s;
+  }
+  .season-links a:hover span {
+    transform: translateX(0.4rem);
   }
   .summary-card {
     justify-self: center;

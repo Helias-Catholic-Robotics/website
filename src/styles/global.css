@@ -245,10 +245,10 @@ p {
 }
 
 .callout {
-  border-left: 4px solid var(--gold-500);
+  border: 1px solid var(--gold-500);
   background: var(--gold-100);
   padding: 1rem 1.25rem;
-  border-radius: 0 var(--radius) var(--radius) 0;
+  border-radius: var(--radius);
 }
 
 .callout p:last-child {
