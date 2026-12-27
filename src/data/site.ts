@@ -2,13 +2,16 @@
 
 export const site = {
   name: 'Helias Catholic Robotics',
-  teamName: 'Robo Crusaders',
-  teamNumber: '6889',
+  // Our FIRST Tech Challenge teams. Add or remove a line to change them everywhere.
+  teams: [
+    { name: 'Robo Crusaders', number: '6889' },
+    { name: 'Crusader Bots', number: '27304' },
+  ],
   school: 'Helias Catholic High School',
   city: 'Jefferson City, Missouri',
   url: 'https://www.heliasrobotics.org',
   description:
-    'Helias Catholic Robotics is the FIRST Tech Challenge team at Helias Catholic High School in Jefferson City, Missouri. Students build metal robots, learn to program and grow into leaders.',
+    'Helias Catholic Robotics is the FIRST Tech Challenge program at Helias Catholic High School in Jefferson City, Missouri, home to teams 6889 Robo Crusaders and 27304 Crusader Bots. Students build metal robots, learn to program and grow into leaders.',
 
   email: {
     team: 'robotics@heliascatholic.com',
@@ -60,7 +63,7 @@ export const season = {
     { label: 'Rule updates', url: 'https://ftc-resources.firstinspires.org/ftc/game/tu-combined' },
     { label: 'Gameplay card (PDF)', url: 'https://www.firstinspires.org/hubfs/web/program/ftc/biobuzz-gamepostcard.pdf' },
   ],
-  // Team 6889's events. Codes come from ftc-events.firstinspires.org.
+  // Both teams' events. Codes come from ftc-events.firstinspires.org.
   // Dates are YYYY-MM-DD.
   events: [
     { date: '2026-11-14', name: 'Camdenton Meet #1', place: 'Camdenton, MO', code: 'USMOKSSWM1' },

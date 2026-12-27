@@ -1,6 +1,6 @@
 # Helias Catholic Robotics website
 
-The website for Helias Catholic Robotics (Robo Crusaders, FTC Team 6889), served at
+The website for Helias Catholic Robotics (FTC Teams 6889 Robo Crusaders and 27304 Crusader Bots), served at
 [heliasrobotics.org](https://www.heliasrobotics.org). It's built with [Astro](https://astro.build) and
 hosted on Cloudflare. Every change pushed to the `main` branch goes live automatically within a minute
 or two.

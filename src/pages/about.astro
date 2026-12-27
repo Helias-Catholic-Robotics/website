@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
 import teamPhoto from '../assets/photos/team-in-stands.jpg';
 import buildPhoto from '../assets/photos/building-robot.jpg';
 import compPhoto from '../assets/photos/students-at-competition.jpg';
@@ -29,7 +30,7 @@ const pillars = [
 ];
 ---
 
-<Base title="About" description="Who we are: Helias Catholic Robotics, the FIRST Tech Challenge team at Helias Catholic High School.">
+<Base title="About" description="Who we are: Helias Catholic Robotics, the FIRST Tech Challenge program at Helias Catholic High School, with two teams.">
   <PageHero
     eyebrow="About the team"
     title="About us"
@@ -60,8 +61,9 @@ const pillars = [
         <div class="card">
           <dt>We are</dt>
           <dd>
-            An after-school activity. One of our coaches also teaches an Intro to Engineering course
-            at Helias Catholic.
+            Two teams, the {site.teams.map((t) => `${t.name} (${t.number})`).join(' and the ')}, run as an
+            after-school activity. One of our coaches also teaches an Intro to Engineering course at
+            Helias Catholic.
           </dd>
         </div>
         <div class="card">

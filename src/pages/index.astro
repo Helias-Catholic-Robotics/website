@@ -15,11 +15,12 @@ const fmtDate = (d: string) =>
   <section class="hero">
     <Image src={heroPhoto} alt="" class="hero-bg" widths={[800, 1200, 1759]} sizes="100vw" loading="eager" fetchpriority="high" />
     <div class="wrap hero-inner">
-      <p class="eyebrow">FIRST<sup>®</sup> Tech Challenge · Team {site.teamNumber}</p>
+      <p class="eyebrow">FIRST<sup>®</sup> Tech Challenge · Teams {site.teams.map((t) => t.number).join(' & ')}</p>
       <h1>Helias Catholic <span>Robotics</span></h1>
       <p class="hero-lead">
-        The {site.teamName} of {site.school} in {site.city}. Students design, build and program
-        competition robots, and grow into leaders along the way.
+        Two teams, the {site.teams.map((t) => t.name).join(' and the ')}, from {site.school} in{' '}
+        {site.city}. Students design, build and program competition robots, and grow into leaders
+        along the way.
       </p>
       <div class="btn-row">
         <a class="btn btn--gold" href="/learn-robotics">Start learning robotics</a>
@@ -39,7 +40,13 @@ const fmtDate = (d: string) =>
           </h2>
           <p class="lead">{season.summary}</p>
           <p>
-            We compete in the <a href={season.league.url} rel="noopener">{season.league.region} {season.league.name}</a>.
+            Both teams,{' '}
+            {site.teams.map((t, i) => (
+              <>
+                {i > 0 && ' and '}
+                <a href={`https://ftc-events.firstinspires.org/${season.eventsYear}/team/${t.number}`} rel="noopener">{t.number} {t.name}</a>
+              </>
+            ))}, compete in the <a href={season.league.url} rel="noopener">{season.league.region} {season.league.name}</a>.
           </p>
           <ul class="season-links">
             {
