@@ -6,18 +6,21 @@ import { site, season } from '../data/site';
 import heroPhoto from '../assets/photos/team-first-in-missouri.jpg';
 import robotPhoto from '../assets/photos/robot-6889.jpg';
 import leadersPhoto from '../assets/photos/students-scouting.jpg';
-import summaryPreview from '../assets/game-summary-preview.png';
+
+const fmtDate = (d: string) =>
+  new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <Base>
   <section class="hero">
     <Image src={heroPhoto} alt="" class="hero-bg" widths={[800, 1200, 1759]} sizes="100vw" loading="eager" fetchpriority="high" />
     <div class="wrap hero-inner">
-      <p class="eyebrow">FIRST<sup>®</sup> Tech Challenge · Team {site.teamNumber}</p>
+      <p class="eyebrow">FIRST<sup>®</sup> Tech Challenge · Teams {site.teams.map((t) => t.number).join(' & ')}</p>
       <h1>Helias Catholic <span>Robotics</span></h1>
       <p class="hero-lead">
-        The {site.teamName} of {site.school} in {site.city}. Students design, build and program
-        competition robots, and grow into leaders along the way.
+        Two teams, the {site.teams.map((t) => t.name).join(' and the ')}, from {site.school} in{' '}
+        {site.city}. Students design, build and program competition robots, and grow into leaders
+        along the way.
       </p>
       <div class="btn-row">
         <a class="btn btn--gold" href="/learn-robotics">Start learning robotics</a>
@@ -27,36 +30,81 @@ import summaryPreview from '../assets/game-summary-preview.png';
   </section>
 
   <section class="section section--white">
-    <div class="wrap season">
-      <div>
-        <p class="eyebrow">{season.name} season</p>
-        <h2>{season.league}</h2>
-        <p class="lead">
-          This season's FIRST<sup>®</sup> Tech Challenge game is <strong>{season.game}</strong>. Follow
-          the league standings and the latest rule changes here.
-        </p>
-        <ul class="season-links">
+    <div class="wrap">
+      <div class="season">
+        <div>
+          <p class="eyebrow">{season.name} season · FIRST<sup>®</sup> {season.theme}<sup>™</sup></p>
+          <h2>
+            {season.game}<sup>™</sup>
+            <span class="presented">presented by {season.gameSponsor}</span>
+          </h2>
+          <p class="lead">{season.summary}</p>
+          <p>
+            Both teams,{' '}
+            {site.teams.map((t, i) => (
+              <>
+                {i > 0 && ' and '}
+                <a href={`https://ftc-events.firstinspires.org/${season.eventsYear}/team/${t.number}`} rel="noopener">{t.number} {t.name}</a>
+              </>
+            ))}, compete in the <a href={season.league.url} rel="noopener">{season.league.region} {season.league.name}</a>.
+          </p>
+          <ul class="season-links">
+            {
+              season.links.map((l) => (
+                <li>
+                  <a href={l.url} rel="noopener">
+                    {l.label}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <figure class="game-video">
+          <div class="video-frame">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${season.videoId}`}
+              title={`${season.game} game animation`}
+              loading="lazy"
+              allow="encrypted-media; picture-in-picture; fullscreen"
+              allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <figcaption>Official {season.game} game animation from FIRST<sup>®</sup></figcaption>
+        </figure>
+      </div>
+
+      <div class="schedule">
+        <h3>Our {season.name} schedule</h3>
+        <ol class="events">
           {
-            season.links.map((l) => (
-              <li>
-                <a href={l.url} rel="noopener">
-                  {l.label}
-                  <span aria-hidden="true">→</span>
+            season.events.map((e) => (
+              <li data-date={e.date}>
+                <time datetime={e.date}>{fmtDate(e.date)}</time>
+                <a href={`https://ftc-events.firstinspires.org/${season.eventsYear}/${e.code}`} rel="noopener">
+                  {e.name}
                 </a>
+                <span class="place">
+                  {e.place}
+                  {e.note && <> · {e.note}</>}
+                </span>
               </li>
             ))
           }
-        </ul>
+        </ol>
       </div>
-      <a class="summary-card" href={season.gameSummaryPdf}>
-        <Image src={summaryPreview} alt={`First page of the ${season.game} game summary`} width={360} class="summary-img" />
-        <span class="summary-label">
-          <strong>{season.game} game summary</strong>
-          <span>Download PDF</span>
-        </span>
-      </a>
     </div>
   </section>
+  <script is:inline>
+    // Dim events whose date has passed.
+    (function () {
+      var today = new Date().toISOString().slice(0, 10);
+      document.querySelectorAll('.events li[data-date]').forEach(function (li) {
+        if (li.getAttribute('data-date') < today) li.classList.add('past');
+      });
+    })();
+  </script>
 
   <section class="section">
     <div class="wrap features">
@@ -85,7 +133,7 @@ import summaryPreview from '../assets/game-summary-preview.png';
       <h2>Our team is made possible by</h2>
       <SponsorGrid />
       <p class="sponsor-cta">
-        Interested in supporting the team?
+        Interested in supporting the team?{' '}
         <a href="/how-to-become-a-sponsor">Become a sponsor</a> or <a href="/donate">make a donation</a>.
       </p>
     </div>
@@ -158,12 +206,24 @@ import summaryPreview from '../assets/game-summary-preview.png';
     display: grid;
     gap: 3rem;
     grid-template-columns: 1fr;
-    align-items: center;
+    align-items: start;
   }
   @media (min-width: 56rem) {
     .season {
-      grid-template-columns: 1.4fr 1fr;
+      grid-template-columns: 1.15fr 1fr;
     }
+  }
+  .season h2 sup {
+    font-size: 0.4em;
+    vertical-align: super;
+  }
+  .presented {
+    display: block;
+    font-size: 0.5em;
+    font-weight: 600;
+    text-transform: none;
+    color: var(--gold-600);
+    margin-top: 0.25rem;
   }
   .season-links {
     list-style: none;
@@ -175,7 +235,7 @@ import summaryPreview from '../assets/game-summary-preview.png';
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.9rem 0.25rem;
+    padding: 0.8rem 0.25rem;
     border-bottom: 1px solid var(--line);
     text-decoration: none;
     font-family: var(--font-display);
@@ -194,37 +254,79 @@ import summaryPreview from '../assets/game-summary-preview.png';
   .season-links a:hover span {
     transform: translateX(0.4rem);
   }
-  .summary-card {
-    justify-self: center;
-    display: block;
-    max-width: 22rem;
-    background: var(--paper);
-    border: 1px solid var(--line);
+  .game-video {
+    margin: 0;
+  }
+  @media (min-width: 56rem) {
+    .game-video {
+      position: sticky;
+      top: 6rem;
+    }
+  }
+  .video-frame {
+    aspect-ratio: 16 / 9;
+    background: var(--navy-950);
     border-radius: var(--radius);
-    padding: 1rem;
-    text-decoration: none;
-    color: var(--ink);
+    overflow: hidden;
     box-shadow: var(--shadow);
-    transform: rotate(1.5deg);
-    transition: transform 0.2s;
   }
-  .summary-card:hover {
-    transform: rotate(0deg) translateY(-3px);
+  .video-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
   }
-  .summary-img {
-    border: 1px solid var(--line);
-    background: var(--white);
+  .game-video figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
   }
-  .summary-label {
+
+  .schedule {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+  .schedule h3 {
+    font-size: 1.75rem;
+    text-transform: uppercase;
+  }
+  .events {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  }
+  .events li {
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    padding-top: 0.85rem;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1rem 1.1rem;
+    background: var(--gold-100);
+    border: 1px solid var(--gold-400);
+    border-radius: 8px;
   }
-  .summary-label span {
+  .events time {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-transform: uppercase;
     color: var(--gold-600);
+  }
+  .events a {
     font-weight: 600;
+    line-height: 1.3;
+  }
+  .events .place {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .events li.past {
+    background: var(--paper);
+    border-color: var(--line);
+    opacity: 0.6;
+  }
+  .events li.past time {
+    color: var(--ink-soft);
   }
 
   .features {

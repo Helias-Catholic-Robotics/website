@@ -157,6 +157,13 @@ p {
   background: currentColor;
 }
 
+/* Keep ® and ™ snug against the word in spaced-out labels */
+.eyebrow sup {
+  letter-spacing: 0;
+  margin-left: -0.12em;
+  margin-right: 0.08em;
+}
+
 .section--navy .eyebrow {
   color: var(--gold-400);
 }

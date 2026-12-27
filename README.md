@@ -1,6 +1,6 @@
 # Helias Catholic Robotics website
 
-The website for Helias Catholic Robotics (Robo Crusaders, FTC Team 6889), served at
+The website for Helias Catholic Robotics (FTC Teams 6889 Robo Crusaders and 27304 Crusader Bots), served at
 [heliasrobotics.org](https://www.heliasrobotics.org). It's built with [Astro](https://astro.build) and
 hosted on Cloudflare. Every change pushed to the `main` branch goes live automatically within a minute
 or two.
@@ -26,19 +26,25 @@ Most updates only need one of these files.
 | To change… | Edit this file |
 | --- | --- |
 | Team email, coach email, address, social links, donation links | `src/data/site.ts` (the `site` block) |
-| Season name, game, league links, game summary PDF | `src/data/site.ts` (the `season` block) |
+| Season, game, league, schedule, game links | `src/data/site.ts` (the `season` block) |
 | Sponsors | `src/data/sponsors.ts` (put the logo in `src/assets/sponsors/`) |
 | Learn Robotics videos and links | `src/data/lessons.ts` |
 | Text on a page | `src/pages/<page-name>.astro` |
 | Photos | `src/assets/photos/` |
-| PDFs (sponsorship form, game summary) | `public/files/` |
+| PDFs (sponsorship form) | `public/files/` |
 
 ### New season checklist
 
-1. Put the new game summary PDF in `public/files/`.
-2. In `src/data/site.ts`, update the `season` block: `name`, `game`, `league`, the league links, and
-   `gameSummaryPdf`.
-3. Replace `src/assets/game-summary-preview.png` with an image of the first page of the new summary.
+Everything on the home page's season section comes from the `season` block in `src/data/site.ts`:
+
+1. `name`, `theme`, `game`, `gameSponsor` and `summary` (a few sentences about the game, in your own words).
+2. `videoId`: the YouTube ID of FIRST's official game animation (the part after `watch?v=`).
+3. `league`: the league name and its page on [FTC Events](https://ftc-events.firstinspires.org).
+4. `links`: league rankings, game overview, competition manual, rule updates.
+5. `events`: the team's meets and tournaments, with dates and event codes from FTC Events, and
+   `eventsYear` (the season's starting year, used in FTC Events links).
+
+Past events dim automatically once their date has passed.
 
 ### Adding a Learn Robotics video
 

@@ -14,7 +14,8 @@ interface Props {
 }
 
 const { title, description = site.description } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | FTC Team ${site.teamNumber}`;
+const teamNumbers = site.teams.map((t) => t.number).join(' & ');
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | FTC Teams ${teamNumbers}`;
 // Pages build to files like about.html but are served at /about.
 const path =
   Astro.url.pathname
@@ -53,7 +54,7 @@ const year = new Date().getFullYear();
           <Image src={logo} alt="" width={52} height={52} densities={[1, 2]} class="brand-logo" loading="eager" />
           <span class="brand-text">
             <span class="brand-name">{site.name}</span>
-            <span class="brand-sub">{site.teamName} · FTC #{site.teamNumber}</span>
+            <span class="brand-sub">FTC Teams {site.teams.map((t) => `#${t.number}`).join(' · ')}</span>
           </span>
         </a>
 
@@ -102,7 +103,8 @@ const year = new Date().getFullYear();
         <div>
           <p class="footer-name">{site.name}</p>
           <p>
-            {site.teamName} · FIRST<sup>®</sup> Tech Challenge Team {site.teamNumber}<br />
+            FIRST<sup>®</sup> Tech Challenge Teams<br />
+            {site.teams.map((t) => <>{t.number} {t.name}<br /></>)}
             {site.school}<br />
             {site.address.street}, {site.address.cityStateZip}
           </p>
@@ -215,7 +217,7 @@ const year = new Date().getFullYear();
     color: var(--white);
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     padding: 0.5rem 0.25rem;
@@ -304,7 +306,7 @@ const year = new Date().getFullYear();
       text-decoration: none;
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       padding: 0.4rem 0.7rem;
@@ -323,7 +325,7 @@ const year = new Date().getFullYear();
     background: var(--navy-950);
     color: #b9c6d6;
     padding-top: 3.5rem;
-    font-size: 1.05rem;
+    font-size: 1.1rem;
   }
 
   .site-footer a {
