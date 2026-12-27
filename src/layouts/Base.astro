@@ -15,8 +15,13 @@ interface Props {
 
 const { title, description = site.description } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | FTC Team ${site.teamNumber}`;
-const canonical = new URL(Astro.url.pathname, site.url).href;
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+// Pages build to files like about.html but are served at /about.
+const path =
+  Astro.url.pathname
+    .replace(/\.html$/, '')
+    .replace(/\/index$/, '')
+    .replace(/\/$/, '') || '/';
+const canonical = new URL(path, site.url).href;
 const year = new Date().getFullYear();
 ---
 
@@ -27,7 +32,7 @@ const year = new Date().getFullYear();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {path === '/404' ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0a2547" />
