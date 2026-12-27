@@ -5,10 +5,23 @@ The website for Helias Catholic Robotics (Robo Crusaders, FTC Team 6889), served
 hosted on Cloudflare. Every change pushed to the `main` branch goes live automatically within a minute
 or two.
 
+## How changes go live
+
+The `main` branch is the live site. A coach has to approve every change to it:
+
+1. Open the file you want to change on GitHub and click the pencil icon.
+2. Make your change, then click **Commit changes…**, choose **Create a new branch for this commit and
+   start a pull request**, and click **Propose changes**.
+3. On the next page, describe what you changed and click **Create pull request**.
+4. Cloudflare builds a preview of your change and posts a link on the pull request. Check that it looks
+   right.
+5. A coach reviews it. Once a coach approves and merges it, it's live within a couple of minutes.
+
+To get access, ask a coach to add your GitHub account to the **students** team.
+
 ## Common edits
 
-Most updates only need one of these files. You can edit them right on GitHub: open the file, click the
-pencil icon, make the change, and click **Commit changes**.
+Most updates only need one of these files.
 
 | To change… | Edit this file |
 | --- | --- |
