@@ -5,6 +5,10 @@
   // Must match the project name in the Cloudflare dashboard.
   "name": "helias-catholic-robotics",
   "compatibility_date": "2026-12-01",
+  // The site lives at heliasrobotics.org, so turn off the test address.
+  "workers_dev": false,
+  // Keep preview links for pull requests.
+  "preview_urls": true,
   "assets": {
     "directory": "./dist",
     // Show the site's own "page not found" page for unknown addresses.
