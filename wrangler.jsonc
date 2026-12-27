@@ -9,6 +9,8 @@
   "workers_dev": false,
   // Keep preview links for pull requests.
   "preview_urls": true,
+  // Cloudflare's preview builds for pull requests need this block, even empty.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     // Show the site's own "page not found" page for unknown addresses.
