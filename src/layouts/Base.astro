@@ -103,8 +103,8 @@ const year = new Date().getFullYear();
         <div>
           <p class="footer-name">{site.name}</p>
           <p>
-            FIRST<sup>®</sup> Tech Challenge Teams{' '}
-            {site.teams.map((t) => `${t.number} ${t.name}`).join(' and ')}<br />
+            FIRST<sup>®</sup> Tech Challenge Teams<br />
+            {site.teams.map((t) => <>{t.number} {t.name}<br /></>)}
             {site.school}<br />
             {site.address.street}, {site.address.cityStateZip}
           </p>
@@ -217,7 +217,7 @@ const year = new Date().getFullYear();
     color: var(--white);
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     padding: 0.5rem 0.25rem;
@@ -306,7 +306,7 @@ const year = new Date().getFullYear();
       text-decoration: none;
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       padding: 0.4rem 0.7rem;
@@ -325,7 +325,7 @@ const year = new Date().getFullYear();
     background: var(--navy-950);
     color: #b9c6d6;
     padding-top: 3.5rem;
-    font-size: 1.05rem;
+    font-size: 1.1rem;
   }
 
   .site-footer a {
