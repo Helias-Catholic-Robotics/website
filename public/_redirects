@@ -4,3 +4,9 @@
 /blog/*           /                 301
 /post/*           /                 301
 /home             /                 301
+
+# Old Wix sitemaps point search engines to the new one.
+/sitemap.xml                  /sitemap-index.xml   301
+/pages-sitemap.xml            /sitemap-index.xml   301
+/blog-posts-sitemap.xml       /sitemap-index.xml   301
+/blog-categories-sitemap.xml  /sitemap-index.xml   301
