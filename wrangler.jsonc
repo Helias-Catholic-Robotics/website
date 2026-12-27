@@ -9,5 +9,11 @@
     "directory": "./dist",
     // Show the site's own "page not found" page for unknown addresses.
     "not_found_handling": "404-page"
-  }
+  },
+  // The site's real addresses. Cloudflare creates the DNS records and
+  // HTTPS certificates for these automatically on deploy.
+  "routes": [
+    { "pattern": "www.heliasrobotics.org", "custom_domain": true },
+    { "pattern": "heliasrobotics.org", "custom_domain": true }
+  ]
 }
